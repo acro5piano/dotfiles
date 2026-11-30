@@ -87,6 +87,9 @@ keymap:
   - name: Global keymap
     remap:
       KatakanaHiragana: C-i
+      # Disable Shift + henkan/muhenkan to avoid accidental presses
+      Shift-Henkan: []
+      Shift-Muhenkan: []
       # fn_layer (super as modifier)
       Super-x: C-PageUp
       Super-c: C-PageDown
