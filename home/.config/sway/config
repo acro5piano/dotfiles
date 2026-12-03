@@ -77,8 +77,10 @@ bindsym $mod+p exec rofi -show drun -i
 # Floating Alacritty utility
 # bindsym $mod+a exec 'alacritty --class float-term --command fish -c "whis --transcribe"'
 # bindsym $mod+shift+a exec 'alacritty --class float-term --command fish -c "whis --transcribe --language ja"'
-bindsym --no-repeat $mod+a exec /home/kazuya/ghq/github.com/acro5piano/dotfiles-private/whis/.venv/bin/whis toggle
-bindsym --no-repeat $mod+shift+a exec /home/kazuya/ghq/github.com/acro5piano/dotfiles-private/whis/.venv/bin/whis toggle --llm
+# Sway's PATH has no mise installs, so point whis at the claude shim explicitly
+set $whis env WHIS_CLAUDE_BIN=/home/kazuya/.local/share/mise/shims/claude /home/kazuya/ghq/github.com/acro5piano/dotfiles-private/whis/.venv/bin/whis
+bindsym --no-repeat $mod+a exec $whis toggle
+bindsym --no-repeat $mod+shift+a exec $whis toggle --llm
 for_window [app_id="float-term"]  {
   floating enable
   resize set 300 80
@@ -142,6 +144,8 @@ exec sleep 2 && systemctl --user start xremap
 exec dunst &
 exec python -m http.server -d $HOME/.local/share/io.github.acro5piano.markbrain/notes/ai-html 18768 &
 exec wl-paste -t text --watch ~/.local/share/mise/shims/clipman store --max-items=50 --no-persist &
+# Start whis's Claude Code session up front so the first $mod+a doesn't wait for it
+exec sleep 5 && $whis ensure
 
 # exec light -S 1
 exec swaymsg 'workspace 6; exec pavucontrol-qt'
