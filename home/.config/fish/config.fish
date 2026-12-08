@@ -13,9 +13,6 @@ set --export BUN_INSTALL "$HOME/.bun"
 set -gx GOPATH $HOME/go
 
 set -gx PATH \
-            $ANDROID_HOME/platform-tools \
-            $ANDROID_HOME/tools \
-            $ANDROID_HOME/tools/bin \
             $BUN_INSTALL/bin \
             $HOME/bin \
             $HOME/.cargo/bin \
@@ -24,7 +21,10 @@ set -gx PATH \
             $HOME/.pulumi/bin \
             $HOME/.deno/bin \
             $PNPM_HOME \
-            $PATH
+            $PATH \
+            $ANDROID_HOME/platform-tools \
+            $ANDROID_HOME/tools \
+            $ANDROID_HOME/tools/bin
 set -gx EDITOR nvim
 set -gx VISUAL nvim
 set -gx BROWSER brave
