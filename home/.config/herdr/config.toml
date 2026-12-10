@@ -4,7 +4,6 @@ onboarding = false
 prefix = "ctrl+t"
 new_tab = "alt+o"
 new_worktree = "ctrl+shift+b"
-goto = "ctrl+space"
 split_vertical = "alt+/"
 split_horizontal = "alt+minus"
 previous_tab = "alt+p"

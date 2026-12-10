@@ -88,6 +88,15 @@ for_window [app_id="float-term"]  {
   move absolute position 0 0
 }
 
+# Floating terminal; exiting the shell (ctrl+d) closes it
+bindsym Ctrl+space exec $term --class floating-term
+for_window [app_id="floating-term"] {
+  floating enable
+  resize set width 70 ppt height 70 ppt
+  border pixel 2
+  move position center
+}
+
 bindsym $mod+s exec grim -g "$(slurp)" -| wl-copy
 bindsym $mod+F12 exec grim ~/screenshots/$(date +%Y%m%d_%H%M%S).png && grim -| wl-copy
 

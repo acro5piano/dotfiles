@@ -112,7 +112,7 @@ keymap:
 
   - name: Emacs-like keymap
     application:
-      not: [Alacritty, float-term]
+      not: [Alacritty, float-term, floating-term]
     remap:
       # Emacs navigation
       C-b: { with_mark: Left }
