@@ -88,13 +88,14 @@ for_window [app_id="float-term"]  {
   move absolute position 0 0
 }
 
-# Floating terminal; exiting the shell (ctrl+d) closes it
-bindsym Ctrl+space exec $term --class floating-term
+# One-shot terminal strip under the bar: closes after a command succeeds,
+# stays open on failure so the error can be read
+bindsym Ctrl+space exec $term --class floating-term -e fish -C 'function __oneshot --on-event fish_postexec; test $status -eq 0; and exit; end'
 for_window [app_id="floating-term"] {
   floating enable
-  resize set width 70 ppt height 70 ppt
+  resize set width 50 ppt height 15 ppt
   border pixel 2
-  move position center
+  move position 0 0
 }
 
 bindsym $mod+s exec grim -g "$(slurp)" -| wl-copy
