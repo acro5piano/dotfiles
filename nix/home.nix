@@ -132,7 +132,7 @@ in
     "opencode/commands".source = link ".claude/commands";
     "gtk-3.0/bookmarks".text = ''
         file://${config.home.homeDirectory}/Downloads
-        file:///run/media/kazuya/1C79-7DB3/DCIM/100GOPRO/
+        file:///run/media/kazuya/7000-8000/DCIM/100GOPRO/
         file://${config.home.homeDirectory}/.local/share/io.github.acro5piano.markbrain/notes/ai-html
         file://${config.home.homeDirectory}/var/futsal
     '';
