@@ -198,6 +198,8 @@ in
     automount = true;
     notify = true; # via dunst
     tray = "never"; # swaybar has no SNI tray host
+    # Fix GoPro video mtime on mount (no-op for other devices)
+    settings.program_options.event_hook = ''sh -c '[ "$0" = device_mounted ] && exec ${config.home.homeDirectory}/bin/fix-gopro-mtime.sh "$1"' {event} {mount_path}'';
   };
 
   # xremap systemd user service (started after sway via graphical-session.target)
