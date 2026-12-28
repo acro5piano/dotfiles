@@ -41,7 +41,7 @@
         python = "latest";
         uv = "latest";
         pipx = "latest";
-        "pipx:awscli" = "latest";
+        aws-cli = "2.39.6";
         "pipx:ipython" = "latest";
         "pipx:iredis" = "latest";
         "pipx:litecli" = "latest";
