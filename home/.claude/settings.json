@@ -24,6 +24,7 @@
     "pyright-lsp@claude-plugins-official": true,
     "lua-lsp@claude-plugins-official": true
   },
+  "feedbackDrafts": "off",
   "effortLevel": "high",
   "modelSettings": {
     "claude-opus-5-5": {
@@ -42,5 +43,5 @@
   "remoteControlAtStartup": false,
   "agentPushNotifEnabled": false,
   "voiceEnabled": true,
-  "feedbackDrafts": "off"
+  "switchModelsOnFlag": true
 }
