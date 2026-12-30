@@ -1,7 +1,7 @@
 -- Export the A-B loop range as a clip, like ~/bin/video-cutter.sh.
 --
 --   l  set A, then B (built-in ab-loop; plays the range in a loop as a preview)
---   c  export A..B (or A..current position if B is not set yet)
+--   c  export A..B (or A..current position if B is not set yet), then clear the loop
 --
 -- Output: <dir>/<file>-slice-<mmss>-<mmss>.mp4, stream-copied (no re-encode).
 -- Change the directory with script-opts=clip-dir=/some/path
@@ -60,6 +60,9 @@ local function export()
             mp.osd_message("Clip: ffmpeg failed (see terminal)", 4)
         end
     end)
+
+    mp.set_property("ab-loop-a", "no")
+    mp.set_property("ab-loop-b", "no")
 end
 
 mp.add_key_binding("c", "export", export)
